@@ -1,0 +1,37 @@
+name: Publish Infinite Void
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+
+      - name: Prepare game files
+        run: |
+          mkdir -p site
+          cp index.html index.js index.pck index*.png index*.worklet.js site/
+          unzip -o index.wasm.zip index.wasm -d site
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+      - name: Publish game
+        id: deployment
+        uses: actions/deploy-pages@v4
+        
+          echo test, and deploy your project.
