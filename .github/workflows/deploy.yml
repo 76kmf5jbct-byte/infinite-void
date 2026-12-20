@@ -33,5 +33,3 @@ jobs:
       - name: Publish game
         id: deployment
         uses: actions/deploy-pages@v4
-        
-          echo test, and deploy your project.
